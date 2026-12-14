@@ -1,0 +1,310 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: نۆرەی کێیە - Kurdish care rotation API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: rotation
+    description: Rotation management
+  - name: auth
+    description: Authentication
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /rotation/current:
+    get:
+      operationId: getCurrentRotation
+      tags: [rotation]
+      summary: Get current rotation state
+      description: Returns who currently has ناسکە, days remaining, next person, start/end dates
+      responses:
+        "200":
+          description: Current rotation info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentRotation"
+
+  /rotation/schedule:
+    get:
+      operationId: getRotationSchedule
+      tags: [rotation]
+      summary: Get upcoming rotation schedule
+      description: Returns the next several turns in the rotation
+      parameters:
+        - name: count
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Upcoming schedule
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RotationSlot"
+
+  /rotation/settings:
+    get:
+      operationId: getRotationSettings
+      tags: [rotation]
+      summary: Get rotation settings
+      responses:
+        "200":
+          description: Settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RotationSettings"
+    put:
+      operationId: updateRotationSettings
+      tags: [rotation]
+      summary: Update rotation settings (admin only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RotationSettingsInput"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RotationSettings"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /rotation/history:
+    get:
+      operationId: getRotationHistory
+      tags: [rotation]
+      summary: Get rotation history
+      responses:
+        "200":
+          description: History entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoryEntry"
+
+  /auth/admin:
+    post:
+      operationId: verifyAdmin
+      tags: [auth]
+      summary: Verify admin password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminAuthInput"
+      responses:
+        "200":
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+        "401":
+          description: Wrong password
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    CurrentRotation:
+      type: object
+      required:
+        - currentMember
+        - startDate
+        - endDate
+        - daysRemaining
+        - daysElapsed
+        - nextMember
+        - turnDurationDays
+        - memberOrder
+      properties:
+        currentMember:
+          type: string
+          description: Name of current caretaker
+        startDate:
+          type: string
+          format: date
+          description: Start date of current turn (YYYY-MM-DD)
+        endDate:
+          type: string
+          format: date
+          description: End date of current turn (YYYY-MM-DD)
+        daysRemaining:
+          type: integer
+          description: Days remaining in current turn
+        daysElapsed:
+          type: integer
+          description: Days elapsed in current turn
+        nextMember:
+          type: string
+          description: Name of next caretaker
+        turnDurationDays:
+          type: integer
+          description: Duration of each turn in days
+        memberOrder:
+          type: array
+          items:
+            type: string
+          description: Full rotation order
+
+    RotationSlot:
+      type: object
+      required:
+        - member
+        - startDate
+        - endDate
+        - turnIndex
+      properties:
+        member:
+          type: string
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        turnIndex:
+          type: integer
+          description: Index in the rotation (0-based)
+
+    RotationSettings:
+      type: object
+      required:
+        - startDate
+        - turnDurationDays
+        - memberOrder
+        - updatedAt
+      properties:
+        startDate:
+          type: string
+          format: date
+        turnDurationDays:
+          type: integer
+        memberOrder:
+          type: array
+          items:
+            type: string
+        updatedAt:
+          type: string
+          format: date-time
+
+    RotationSettingsInput:
+      type: object
+      required:
+        - startDate
+        - turnDurationDays
+        - memberOrder
+        - adminPassword
+      properties:
+        startDate:
+          type: string
+          format: date
+        turnDurationDays:
+          type: integer
+          minimum: 1
+        memberOrder:
+          type: array
+          items:
+            type: string
+          minItems: 1
+        adminPassword:
+          type: string
+
+    HistoryEntry:
+      type: object
+      required:
+        - id
+        - member
+        - startDate
+        - endDate
+        - notes
+        - createdAt
+      properties:
+        id:
+          type: integer
+        member:
+          type: string
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    AdminAuthInput:
+      type: object
+      required:
+        - password
+      properties:
+        password:
+          type: string
+
+    AuthResult:
+      type: object
+      required:
+        - success
+        - isAdmin
+      properties:
+        success:
+          type: boolean
+        isAdmin:
+          type: boolean
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string

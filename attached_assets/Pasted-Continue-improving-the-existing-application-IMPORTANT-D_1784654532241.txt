@@ -1,0 +1,154 @@
+Continue improving the existing application.
+
+IMPORTANT:
+Do NOT recreate the project.
+Do NOT recreate the database.
+Do NOT recreate Supabase.
+Do NOT replace the existing UI.
+Keep everything already implemented and only extend it.
+
+=========================
+SUPABASE
+=========================
+
+Use ONLY the existing connected Supabase project.
+
+Use the existing:
+
+- PostgreSQL Database
+- Supabase Storage
+- Supabase Realtime
+
+Do not create another project.
+
+=========================
+MEDICINE PAGE
+=========================
+
+Create a page named:
+
+حەپەکان
+
+The page must be completely in Kurdish.
+
+Each medicine record contains ONLY:
+
+• ناوی حەپە
+• کێ حەپەکەی کریوە
+• بڕی پارەی داوە
+• بەرواری کرین
+• وێنەی وەسل
+
+Buyer must ONLY be selectable from:
+
+- حەیران
+- جەیران
+- جەمال
+- جواد
+- ژیان
+
+Do not allow custom names.
+
+Upload receipt images into the existing Supabase Storage bucket.
+
+Save the image URL in the existing database.
+
+Show every medicine as a beautiful card.
+
+Each card displays:
+
+💊 ناوی حەپە
+
+👤 کێ کریوە
+
+💰 بڕی پارە
+
+📅 بەروار
+
+🧾 وێنەی وەسل
+
+When clicking the receipt image, open it in a full-screen image viewer.
+
+Every connected user must immediately see newly added medicines without refreshing.
+
+=========================
+PAYMENTS PAGE
+=========================
+
+Create a page named:
+
+پارەدان
+
+Each payment contains only:
+
+• ناوی کەس
+• بڕی پارە
+• بەروار
+
+Names are limited to:
+
+- حەیران
+- جەیران
+- جەمال
+- جواد
+- ژیان
+
+Show payments as clean modern cards.
+
+Realtime updates for all users.
+
+=========================
+HOME PAGE
+=========================
+
+Show:
+
+• ناسکە ئێستا لە لای کێیە
+• نۆرەی داهاتوو
+• چەند ڕۆژ ماوە
+• بەرواری دەستپێک
+• ‎ڕۆژێک پێش کۆتای 
+
+Update automatically every day.
+
+=========================
+NOTIFICATIONS
+=========================
+
+Create in-app notifications.
+
+Notify every connected user when:
+
+• Medicine added
+• Payment added
+• Rotation changes
+
+Show a notification badge.
+
+=========================
+MOBILE
+=========================
+
+Optimize every page for mobile phones.
+
+Use beautiful Kurdish typography.
+
+Use smooth animations.
+
+Keep everything responsive.
+
+=========================
+IMPORTANT
+=========================
+
+Do not generate placeholder code.
+
+Complete both backend and frontend.
+
+Run typecheck.
+
+Run build.
+
+Fix every TypeScript error until the project builds successfully.
+
+Do not stop until the application builds with zero errors.

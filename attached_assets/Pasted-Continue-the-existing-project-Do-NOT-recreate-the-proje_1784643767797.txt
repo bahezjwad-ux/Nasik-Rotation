@@ -1,0 +1,133 @@
+Continue the existing project. Do NOT recreate the project.
+
+Keep all existing pages, users, authentication, database, and UI.
+
+=========================
+SUPABASE
+=========================
+
+Connect the application to the existing Supabase project.
+
+Use:
+
+- Supabase PostgreSQL Database
+- Supabase Storage
+- Supabase Realtime
+
+Do not create another database.
+
+=========================
+MEDICINE RECORDS
+=========================
+
+Create a page named:
+
+حەپەکان
+
+Each medicine record must contain ONLY:
+
+• Medicine Name (required)
+
+• Buyer
+Choose only one of these five names:
+
+- حەیران
+- جەیران
+- جەمال
+- جواد
+- ژیان
+
+No custom names.
+
+• Amount Paid
+
+• Purchase Date
+
+• Upload Receipt Image
+
+Upload the receipt image into Supabase Storage.
+
+Save all medicine information inside Supabase Database.
+
+Display medicine records as beautiful mobile-friendly cards.
+
+Each card should display only:
+
+💊 Medicine Name
+
+👤 Buyer
+
+💰 Amount Paid
+
+📅 Purchase Date
+
+🧾 Receipt Image
+
+When clicking the receipt image,
+open it in full screen.
+
+Do NOT add:
+
+- Search
+- Filters
+- Categories
+- Inventory
+- Stock
+- Reports
+
+=========================
+REALTIME
+=========================
+
+Every medicine record must appear instantly for every user using Supabase Realtime.
+
+No page refresh required.
+
+=========================
+PAYMENTS
+=========================
+
+Create a page named:
+
+پارەدان
+
+Each payment record contains only:
+
+• Family Name
+
+• Amount
+
+• Date
+
+Save everything inside Supabase.
+
+Show all payment records to everyone.
+
+=========================
+NOTIFICATIONS
+=========================
+
+When a medicine record is added,
+notify every connected user immediately.
+
+When a payment is added,
+notify every connected user immediately.
+
+When the family rotation changes,
+notify every connected user immediately.
+
+=========================
+GENERAL
+=========================
+
+Everything must work perfectly on mobile.
+
+Keep the Kurdish language only.
+
+Do not recreate the project.
+
+Do not recreate the database.
+
+Use only the existing Supabase project.
+
+Keep the code clean, modular, production-ready, and fully tested.

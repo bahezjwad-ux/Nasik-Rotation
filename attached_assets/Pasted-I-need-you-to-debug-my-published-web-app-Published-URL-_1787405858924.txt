@@ -1,0 +1,58 @@
+I need you to debug my published web app.
+
+Published URL:
+https://nasik-rotation--baheztiktok3.replit.app/
+
+The app is a Kurdish RTL family rotation/medicine/payment app.
+
+Current problems:
+1. In the published app, /hapakan (Medicines) opens, but /home does not open correctly.
+2. When I try to add a medicine from the Medicines page, I get:
+   "Invalid path specified in request URL"
+3. The API server and frontend work in development in some parts, but the published production app has these routing/API problems.
+4. Do NOT redesign the UI or change existing functionality unnecessarily.
+
+Please inspect the entire project and find the actual root cause.
+
+Important project details:
+- Frontend uses React + Wouter.
+- API server uses Express.
+- API is mounted with:
+  app.use("/api", router);
+- routes/index.ts currently registers:
+  healthRouter
+  rotationRouter
+  authRouter
+- rotation.ts has:
+  GET /rotation/current
+  GET /rotation/schedule
+  GET /rotation/settings
+  PUT /rotation/settings
+  GET /rotation/history
+- Home.tsx calls:
+  useGetCurrentRotation()
+  useGetRotationSchedule()
+- Supabase is used by the API server.
+- Supabase configuration is read from:
+  SUPABASE_URL or VITE_SUPABASE_URL
+  SUPABASE_ANON_KEY or VITE_SUPABASE_ANON_KEY
+- Production secrets currently include VITE_SUPABASE_ANON_KEY and VITE_SUPABASE_URL.
+- Do not expose or print any secret values.
+
+Please:
+1. Inspect the frontend API client configuration.
+2. Inspect the generated API paths/base URL.
+3. Find where the Medicines page sends its "add medicine" request.
+4. Find which backend route should receive that request.
+5. Check whether the medicines API route is actually registered in Express.
+6. Check whether production uses the correct API base URL and port.
+7. Check Wouter routing and the Vite/Replit production configuration.
+8. Check why /home fails while /hapakan works.
+9. Check the browser/server production logs if available.
+10. Make the smallest safe code changes needed to fix the problems.
+11. Run typecheck and build after the fix.
+12. Do NOT delete existing data, database tables, Supabase data, secrets, or working features.
+13. Do NOT change the UI design unless required for the fix.
+
+Before changing anything, explain the root cause you found.
+Then make the fix and verify the build.

@@ -1,0 +1,199 @@
+Continue improving the existing application.
+
+IMPORTANT:
+Do NOT recreate the project.
+Do NOT recreate the database.
+Do NOT recreate Supabase.
+Keep all existing pages, code, UI, data, and integrations.
+Only complete and improve the existing application until it is production-ready.
+
+=========================
+ADMIN
+=========================
+
+Only "جواد" is the Administrator.
+
+When the application opens, ask:
+
+"تۆ کێیت؟"
+
+Show only these five names:
+
+- حەیران
+- جەیران
+- جەمال
+- جواد
+- ژیان
+
+If any user except جواد is selected, enter immediately.
+
+If جواد is selected, require the Administrator password.
+
+Password:
+
+19781982
+
+Store the password securely using hashing.
+
+Show all errors in Kurdish.
+
+=========================
+ADMIN PERMISSIONS
+=========================
+
+Only Administrator can:
+
+- Change the family rotation.
+- Change the order of the five families.
+- Swap any two families.
+- Delete medicine records.
+- Delete payment records.
+- Delete uploaded receipt images.
+
+Everyone else can:
+
+- View everything.
+- Add medicines.
+- Add payments.
+- View receipts.
+- Receive notifications.
+
+=========================
+ROTATION
+=========================
+
+Create a page:
+
+ڕێکخستنی نۆرە
+
+Visible only to Administrator.
+
+Allow Drag & Drop.
+
+Also provide Up / Down buttons.
+
+Save the order permanently in the existing Supabase database.
+
+Rotation:
+
+Start Date:
+21/07/2026
+
+Current family:
+جواد
+
+Every turn lasts exactly 15 days.
+
+Automatically calculate:
+
+• Current family
+• Next family
+• Remaining days
+
+=========================
+HOME
+=========================
+
+Display:
+
+ناسکە ئێستا لە لای کێیە
+
+نۆرەی داهاتوو
+
+چەند ڕۆژ ماوە
+
+دەستپێک
+
+ڕۆژێک پێش کۆتای 
+
+=========================
+MEDICINES
+=========================
+
+Simplify the medicine page.
+
+Only:
+
+• ناوی حەپە
+• کێ کریوە
+• بڕی پارە
+• بەروار
+• وێنەی وەسل
+
+Buyer only:
+
+- حەیران
+- جەیران
+- جەمال
+- جواد
+- ژیان
+
+Upload receipt images into the existing Supabase Storage.
+
+Display medicine cards beautifully.
+
+Clicking the receipt opens a full-screen viewer.
+
+Realtime updates for everyone.
+
+=========================
+PAYMENTS
+=========================
+
+Each payment contains:
+
+• ناوی کەس
+• بڕی پارە
+• بەروار
+
+Realtime for everyone.
+
+=========================
+NOTIFICATIONS
+=========================
+
+Create a notification badge.
+
+Notify everyone when:
+
+- Rotation changes
+- Medicine added
+- Payment added
+
+Show notifications in Kurdish.
+
+=========================
+MOBILE
+=========================
+
+Fully responsive.
+
+Beautiful Kurdish UI.
+
+Smooth animations.
+
+=========================
+FINAL
+=========================
+
+Run typecheck.
+
+Run build.
+
+Fix every TypeScript error.
+
+Fix every React error.
+
+Fix every backend error.
+
+Fix every runtime error.
+
+Fix every Supabase error.
+
+Verify Publish succeeds.
+
+Do not stop until the application builds successfully with zero errors.
+
+Return a summary of everything completed.
+
+Before changing any existing file, first inspect the current implementation. Reuse and extend the existing code. Never replace working code with new implementations unless it is required to fix a verified error

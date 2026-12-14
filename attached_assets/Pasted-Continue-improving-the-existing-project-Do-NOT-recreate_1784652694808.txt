@@ -1,0 +1,130 @@
+Continue improving the existing project.
+
+Do NOT recreate the application.
+
+Keep everything that already exists.
+
+=========================
+SUPABASE
+=========================
+
+Connect the application to the existing Supabase project using the credentials provided by Replit.
+
+Use:
+
+- Existing Supabase PostgreSQL Database
+- Existing Supabase Storage
+- Existing Realtime
+
+Do NOT create another database.
+
+Do NOT create another Supabase project.
+
+=========================
+DATABASE
+=========================
+
+Create only the tables that are required if they do not already exist.
+
+Keep all future data inside the existing Supabase database.
+
+Enable Row Level Security where appropriate.
+
+=========================
+REALTIME
+=========================
+
+Every connected user must instantly see updates without refreshing.
+
+Realtime must work for:
+
+• Medicine records
+• Payment records
+• Rotation changes
+• Notifications
+
+=========================
+MEDICINE RECORDS
+=========================
+
+Create a medicines table.
+
+Each record contains only:
+
+• Medicine Name
+• Buyer
+• Amount Paid
+• Purchase Date
+• Receipt Image URL
+• Created At
+
+Buyer must ONLY be one of:
+
+- حەیران
+- جەیران
+- جەمال
+- جواد
+- ژیان
+
+No custom names.
+
+Upload receipt images to the existing Supabase Storage bucket.
+
+Store only the image URL in the database.
+
+=========================
+PAYMENT RECORDS
+=========================
+
+Create a payments table.
+
+Each payment contains:
+
+• Buyer
+• Amount Paid
+• Payment Date
+• Notes
+• Created At
+
+Buyer must only be selected from the five family members.
+
+=========================
+ROTATION
+=========================
+
+Create a table that stores:
+
+• Current family order
+• Rotation start date
+
+Save changes permanently.
+
+The automatic 15-day rotation must always calculate from these saved values.
+
+=========================
+NOTIFICATIONS
+=========================
+
+Whenever:
+
+• a medicine is added
+• a payment is added
+• the rotation order changes
+
+Create an in-app notification for every connected user using Supabase Realtime.
+
+=========================
+GENERAL
+=========================
+
+Use TypeScript.
+
+Keep clean architecture.
+
+Keep mobile-first responsive design.
+
+Do not remove any existing pages.
+
+Do not generate placeholder code.
+
+Finish every required backend integration before moving to frontend improvements.

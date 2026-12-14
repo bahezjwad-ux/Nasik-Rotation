@@ -1,0 +1,83 @@
+I need you to fully debug and fix my family medicine/rotation web app.
+
+Published app:
+https://nasik-rotation--baheztiktok3.replit.app/
+
+IMPORTANT:
+Do not redesign the UI.
+Do not delete any database data.
+Do not delete or recreate Supabase tables.
+Do not change existing working functionality unnecessarily.
+Do not expose or print any Supabase secret keys.
+
+I suspect the main problems are related to Supabase configuration, API routes, and production deployment.
+
+Current problems:
+
+1. In production, /hapakan (Medicines) opens, but /home does not work correctly.
+2. When I try to add a medicine from /hapakan, I get:
+   "Invalid path specified in request URL"
+3. Some parts work in development but fail after publishing.
+4. Supabase is used for the database.
+5. The API server uses Express and is mounted at:
+   app.use("/api", router);
+
+Supabase configuration currently uses:
+SUPABASE_URL or VITE_SUPABASE_URL
+SUPABASE_ANON_KEY or VITE_SUPABASE_ANON_KEY
+
+Please inspect the ENTIRE project and determine the real root causes.
+
+Specifically check:
+
+- Supabase URL configuration
+- Supabase publishable/anon key configuration
+- Production deployment secrets
+- Frontend Supabase configuration
+- Backend Supabase configuration
+- API base URL
+- Express API routes
+- Medicines API routes
+- Whether the medicines routes are actually registered
+- Frontend medicines requests
+- Generated API client configuration
+- Wouter routes
+- Vite base URL
+- Replit production routing
+- PORT configuration
+- Production logs
+- Supabase database tables
+- Supabase REST/Data API configuration
+- RLS policies if relevant
+- Whether the medicines table can be read/inserted/updated
+- Whether Home's rotation API requests work in production
+
+The current Express routes/index.ts registers:
+healthRouter
+rotationRouter
+authRouter
+
+Check whether a medicines router is missing and whether that explains:
+"Invalid path specified in request URL"
+
+Also inspect Home.tsx, Medicines.tsx, BottomNav.tsx, App.tsx and all related API client files.
+
+Do not assume the problem is only one file.
+
+Find the root cause first.
+
+Then:
+1. Explain exactly what is wrong.
+2. Make the smallest safe fixes.
+3. Verify Supabase connectivity.
+4. Verify the medicines GET/POST/update/delete operations.
+5. Verify the Home rotation API.
+6. Verify /home, /hapakan and /paredan routes.
+7. Run:
+   pnpm run typecheck
+   pnpm run build
+8. Fix any resulting errors.
+9. Verify the production configuration before publishing.
+
+Do NOT ask me to manually guess which files to change.
+Inspect the project yourself and fix the issues safely.

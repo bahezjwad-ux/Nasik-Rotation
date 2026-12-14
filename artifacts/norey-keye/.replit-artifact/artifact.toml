@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "نۆرەی کێیە"
+version = "1.0.0"
+id = "artifacts/norey-keye"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19541
+
+[services.development]
+run = "pnpm --filter @workspace/norey-keye run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/norey-keye", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/norey-keye/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19541"
+BASE_PATH = "/"

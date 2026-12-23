@@ -67,12 +67,6 @@ catalog:
 
 autoInstallPeers: false
 
-onlyBuiltDependencies:
-  - '@swc/core'
-  - esbuild
-  - msw
-  - unrs-resolver
-
 overrides:
   # replit uses linux-x64 only, we can exclude all other platforms
   "esbuild>@esbuild/darwin-arm64": "-"
@@ -168,3 +162,7 @@ overrides:
   postcss: "8.5.23"
   postcss-selector-parser: "7.1.6"
   source-map-js: "1.2.2"
+
+allowBuilds:
+  bcrypt: true
+  esbuild: false

@@ -6,13 +6,17 @@
  * OpenAPI spec version: 0.1.0
  */
 
-export * from './adminAuthInput';
-export * from './authResult';
-export * from './currentRotation';
-export * from './errorResponse';
-export * from './getRotationScheduleParams';
-export * from './healthStatus';
-export * from './historyEntry';
-export * from './rotationSettings';
-export * from './rotationSettingsInput';
-export * from './rotationSlot';
+import { Router, type IRouter } from "express";
+import healthRouter from "./health.js";
+import rotationRouter from "./rotation.js";
+import authRouter from "./auth.js";
+import baharRouter from "./bahar.js";
+
+const router: IRouter = Router();
+
+router.use(healthRouter);
+router.use(rotationRouter);
+router.use(authRouter);
+router.use(baharRouter);
+
+export default router;

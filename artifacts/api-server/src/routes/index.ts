@@ -1,10 +1,10 @@
-import { Router } from "express";
+import { any  } from "express";
 import healthRouter from "./health.js";
 import rotationRouter from "./rotation.js";
 import authRouter from "./auth.js";
 import baharRouter from "./bahar.js";
 
-const router = Router();
+const router = any ();
 
 router.use(healthRouter);
 router.use(rotationRouter);
